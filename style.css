@@ -1,0 +1,272 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+
+  @media only screen and (max-width: 500px) {
+    font-size: 50%;
+  }
+}
+
+img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: flex-start;
+  padding-top: 5rem;
+  font-family: sans-serif;
+  background-image: url(./img/tom-barrett-hgGplX3PFBg-unsplash.jpg);
+  background-size: cover;
+  background-position: center;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(10px);
+}
+
+.container {
+  padding: 2rem;
+  background-color: rgba(127, 234, 255, 0.209);
+  backdrop-filter: blur(15px);
+  width: 90%;
+  max-width: 40rem;
+  text-align: center;
+  border-radius: 11px;
+  position: relative;
+  z-index: 1;
+  transition: 0.4s all ease;
+}
+
+.weather-title {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+  color: rgb(142, 209, 209);
+}
+
+.weather-form {
+  position: relative;
+}
+
+.weather-input {
+  padding: 1rem 1.6rem;
+  border: none;
+  outline: none;
+  border: 2px solid rgb(142, 209, 209);
+  border-radius: 9px;
+  width: 100%;
+  font-size: 2rem;
+}
+
+.weather-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 1rem;
+  background-color: rgba(142, 209, 209, 0.503);
+  border: none;
+  padding: 0.5rem 2rem;
+  border-radius: 11px;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.popup {
+  position: fixed;
+  top: 5%;
+  right: -25%;
+  width: 90%;
+  max-width: 300px;
+  background-color: rgba(127, 234, 255, 0.358);
+  padding: 2rem;
+  font-size: 1.6rem;
+  text-align: center;
+  z-index: 1;
+  transition: 0.5s all ease;
+  border-radius: 11px;
+  backdrop-filter: blur(5px);
+  color: white;
+  opacity: 0;
+}
+
+.popup.active {
+  right: 2%;
+  opacity: 1;
+}
+
+.spinner {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 3px solid white;
+  border-top-color: rgb(142, 209, 209);
+  z-index: 1;
+  position: fixed;
+  top: 100%;
+  animation: spin infinite linear 1s;
+  opacity: 0;
+  transition: all 0.5s ease;
+}
+
+.spinner.active {
+  top: 65%;
+  opacity: 1;
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.result-container {
+  padding: 2rem;
+  background-color: rgba(127, 234, 255, 0.209);
+  backdrop-filter: blur(15px);
+  width: 90%;
+  max-width: 40rem;
+  text-align: center;
+  border-radius: 11px;
+  position: relative;
+  z-index: 1;
+  transition: 0.5s all ease;
+  transform: translateY(5rem);
+  opacity: 0;
+  height: 0;
+}
+
+.result-container.active {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  transform: translateY(0);
+  opacity: 1;
+  height: min-content;
+}
+
+.container:has(~ .result-container.active) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.country-date-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2rem;
+  font-size: 2rem;
+  align-items: center;
+  color: white;
+}
+
+.country-temp-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2rem;
+  font-size: 3rem;
+  align-items: center;
+  color: white;
+  margin-top: 3rem;
+}
+
+.weather-icon {
+  width: 10rem;
+  height: 10rem;
+}
+
+.temprature-status-container {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2rem;
+  font-size: 1.6rem;
+  align-items: center;
+  color: white;
+  margin-top: 3rem;
+  margin-bottom: 5rem;
+}
+
+.temprature-status-item {
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  grid-template-rows: repeat(2, 2rem);
+  align-items: center;
+  justify-items: start;
+  row-gap: 0.5rem;
+}
+
+.temprature-status-item i {
+  font-size: 2.5rem;
+  grid-row: 1/-1;
+}
+
+.forecast-container {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  @media only screen and (max-width: 500px) {
+    flex-wrap: wrap;
+  }
+}
+
+.forecast-container::-webkit-scrollbar {
+  background-color: rgba(142, 209, 209, 0.503);
+  border-radius: 11px;
+  height: 1rem;
+}
+
+.country__temperature-status {
+  font-size: 1.6rem;
+  margin-top: 1rem;
+}
+
+.forecast-container::-webkit-scrollbar-thumb {
+  background-color: rgba(127, 234, 255, 0.445);
+  border-radius: 11px;
+}
+
+.forecast-item {
+  flex: 1 0 calc(40% - 2rem);
+  margin-bottom: 1rem;
+  padding: 1rem;
+  backdrop-filter: blur(10px);
+  border-radius: 11px;
+  scroll-snap-align: start;
+
+  @media only screen and (max-width: 500px) {
+    flex: 1 0 30%;
+  }
+}
+
+.forecast-img {
+  width: 70%;
+  height: 100%;
+}
+
+.forecast-date {
+  font-size: 1.6rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.forecast-temprature {
+  font-size: 1.6rem;
+  color: white;
+  margin-top: 1rem;
+}

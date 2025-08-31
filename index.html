@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="popup">
+      <p class="popup-message">asdas</p>
+    </div>
+    <div class="spinner"></div>
+    <div class="container">
+      <form action="" class="weather-form" id="weather-form">
+        <input
+          type="text"
+          class="weather-input"
+          id="weather-input"
+          placeholder="Enter the city..."
+        />
+        <button type="submit" class="weather-btn" id="weather-btn">
+          Search
+        </button>
+      </form>
+    </div>
+    <div class="result-container">
+      <div class="country-date-container">
+        <div class="country-date-item">
+          <i class="ri-map-pin-line"></i>
+          <p class="country__name" id="country-name">Paris</p>
+        </div>
+        <div class="country-date-item">
+          <p class="country__date" id="country-date">Thu, 08 Aug</p>
+        </div>
+      </div>
+      <div class="country-temp-container">
+        <div class="country-temp-item">
+          <img
+            alt="weather-icon"
+            class="weather-icon"
+            id="current-weather-icon"
+          />
+        </div>
+        <div class="country-temp-item">
+          <p class="country__temperature" id="country-temprature">17 C</p>
+          <p class="country__temperature-status" id="country-status">Status</p>
+        </div>
+      </div>
+      <div class="temprature-status-container">
+        <div class="temprature-status-item">
+          <i class="ri-drop-line"></i>
+          <p class="temprature-temp">Humidity</p>
+          <p class="temprature-humidity" id="humidity-level">75%</p>
+        </div>
+        <div class="temprature-status-item">
+          <i class="ri-windy-line"></i>
+          <p class="wind-speed">Wind Speed</p>
+          <p class="wind-rate" id="wind-rate">1.54 M/s</p>
+        </div>
+      </div>
+      <div class="forecast-container" id="forecast-container"></div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
